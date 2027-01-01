@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى لولتي ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="music" loop>
+    <source src="mosic/اغنية تملي معاك - موقع مطبعه.mp3" type="audio/mp4">
+</audio>
+
+<div class="floating-hearts">
+    <span>❤️</span>
+    <span>💕</span>
+    <span>💗</span>
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>❤️</span>
+    <span>💗</span>
+</div>
+
+    <div class="container">
+
+        <h1>عندك جواب صغير ❤️</h1>
+
+        <div class="envelope" onclick="openLetter()">
+
+            <div class="back"></div>
+<div class="letter" id="letter">
+
+    <h2>إلى لولتي ❤️</h2>
+
+    <p>مش عارف أبدأ كلامي منين، بس عارف إنك بقيتي حاجة جميلة في حياتي.</p>
+    <p>وجودك بيفرق معايا أكتر ما تتخيلي.</p>
+    <p>وبقيت بستنى كلامك حتى لو كان مجرد كلمة.</p>
+    <p>ضحكتك لوحدها كفاية تغيّر يومي كله.</p>
+    <p>بحب تفاصيلك الصغيرة قبل الكبيرة.</p>
+    <p>وبحب طريقتك في الكلام والهزار.</p>
+    <p>يمكن مش بعرف أعبّر داي مًا عن اللي جوايا.</p>
+    <p>بس صدقيني ليكي مكانة كبيرة عندي.</p>
+    <p>نفسي أفضل سبب في ضحكتك مش في زعلك.</p>
+    <p>ونفسي نفضل نحكي لبعض عن كل حاجة.</p>
+    <p>ونعدّي الأيام الحلوة والصعبة وإحنا جنب بعض.</p>
+    <p>مش بوعدك إن كل يوم هيكون مثالي.</p>
+    <p>بس أوعدك إني أحاول أخلي وجودي حاجة حلوة في حياتك.</p>
+    <p>نفسي نعمل ذكريات كتير نفضل نفتكرها ونضحك.</p>
+    <p>ونفضل نختار بعض كل يوم من جديد.</p>
+    <p>ربنا يديم وجودك في حياتي ويكتب لنا الخير.</p>
+    <p>وتفضلي دايمًا مبسوطة ومرتاحة.</p>
+    <p>أنا مبسوط إنك بقيتي جزء من حياتي.</p>
+    <p>وجودك في يومي بقى من الحاجات اللي بحبها.</p>
+    <p>بحبك يا لولتي، وربنا يديم بينا كل خير ❤️</p>
+
+</div>
+            <div class="front"></div>
+
+            <div class="flap" id="flap"></div>
+
+            <div class="heart">❤️</div>
+
+        </div>
+
+        <p class="hint">اضغطي على الظرف عشان تفتحي جوابك ❤️</p>
+
+    </div>
+
+ <script>
+function openLetter() {
+
+    document.getElementById("flap").classList.add("open");
+
+    document.getElementById("letter").classList.add("show");
+
+    document.body.classList.add("opened");
+
+    const music = document.getElementById("music");
+
+    music.play().catch(error => {
+        console.log("تعذر تشغيل الصوت");
+    });
+
+}
+</script>
+
+</body>

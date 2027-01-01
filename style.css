@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3b172b, #8e4567);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 100px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    background: #f5b8cd;
+    margin: auto;
+    cursor: pointer;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #e99ab5;
+}
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 350px;
+    background: #fffafc;
+    top: 15px;
+    left: 5%;
+    z-index: 2;
+    padding: 25px 15px;
+    transition: 1s;
+    opacity: 0;
+    border-radius: 8px;
+    overflow-y: auto;
+}
+
+.letter.show {
+    transform: translateY(-280px);
+    opacity: 1;
+    z-index: 6;
+}
+
+.letter h2 {
+    color: #a13e66;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    color: #444;
+}
+
+.front {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #d9799d;
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #f7c4d5;
+    transform-origin: top;
+    transition: 0.8s;
+    z-index: 4;
+}
+
+.flap.open {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    top: 75px;
+    left: 135px;
+    z-index: 5;
+    font-size: 30px;
+}
+
+.hint {
+    color: white;
+    margin-top: 70px;
+}
+.letter p {
+    color: #63364b;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.letter h2 {
+    color: #a13e66;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+/* شكل الورقة */
+.letter {
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+    background: #fffaf5;
+}
+
+/* شكل عنوان الرسالة */
+.letter h2 {
+    font-size: 25px;
+    color: #a13e66;
+    text-align: center;
+    border-bottom: 1px solid #e8b8c9;
+    padding-bottom: 12px;
+}
+
+/* شكل الكلام */
+.letter p {
+    font-size: 16px;
+    color: #593747;
+    line-height: 2;
+    text-align: center;
+}
+
+/* حركة الظرف */
+.envelope {
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.03);
+}
+
+/* حركة القلب */
+.heart {
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1s;
+    z-index: 0;
+}
+
+body.opened .floating-hearts {
+    opacity: 1;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatHeart 7s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 40%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 55%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 70%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 85%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 95%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(8) {
+    left: 5%;
+    animation-delay: 4s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
